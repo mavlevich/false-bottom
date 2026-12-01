@@ -10,6 +10,10 @@ Pre-production. Collecting ideas; the first goal is a small linear scene to test
 - Quality, measuring and optimization rules: [docs/quality.md](docs/quality.md)
 - Rules for AI agents: [AGENTS.md](AGENTS.md) (`CLAUDE.md` and `GEMINI.md` point to it)
 
+## License
+
+The code in `tools/` and `.github/workflows/` is MIT. Everything else of our own is not licensed for reuse. Details and scope: [LICENSE.md](LICENSE.md).
+
 ## Setup after cloning
 
 Git hooks are not part of a clone, so install them once per machine (also needs `git lfs install`):
