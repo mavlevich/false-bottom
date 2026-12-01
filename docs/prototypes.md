@@ -4,14 +4,16 @@ Do not mix a mechanics test with heavy rendering in one experiment.
 
 P0 and P1 are the current goal. P2-P4 are hypotheses for later and may change or be dropped after the look experiment.
 
-## P0. Lighting in Blender (M1)
+## P0. Route and light in Unreal (M1)
 
-Basement casino, one camera, three era packs (70s, 80s, 90s). Light setup, LUT, props.
-Success: after showing the stills to a couple of people there is a clear pick, and you want to look at that frame for months.
+One small route in one era (around 1990) in Unreal Engine 5.8: a wet street corner, a laundromat, a passage and stairs to a basement club. Three light regimes in one space: street (wet asphalt, a shop window, one neon accent), laundromat (cold fluorescent, then a dark door), basement (low ceiling, wood, green felt under a local lamp, haze, a comfortable and lived-in feel).
+Build order: greybox of the whole route first (distances, visibility of the entrance, the descent), then light, then dress one corner at a time. Props are ready models with a confirmed license (`assets.md`) or simple placeholders. Make an own mesh in Blender only when no ready one fits and it matters for the frame, for example the neon sign. Signs are fictional, no real brands. The M1 has no Nanite and no Virtual Shadow Maps (see `vision.md`, Engine), so keep meshes conventional.
+Deliverables: three stills from the same space, a walkthrough in the editor, and a first frame time reading on the M1, recorded as an editor baseline (not a performance conclusion: `quality.md` requires a packaged Development build for that).
+Success: you want to look at these frames for months, the step from the street into the basement feels like a descent, and the editor baseline is recorded.
 
 ## P1. Staged scene in Unreal (M1, small scene)
 
-A linear scene of 2-3 minutes: arrival, entering, a tense conversation. Sequencer, cameras, post-process, LUT. Heavy effects off.
+A linear scene of 2-3 minutes in the P0 space: arrival, entering, a tense conversation. Sequencer, cameras, post-process, LUT. Heavy effects off.
 Success: the scene looks like a film frame. Real measurements are recorded (frame time, memory), not estimates.
 
 ## P2. Tension scene with 3 NPCs
@@ -31,4 +33,4 @@ Success: 1-3 serious hits take anyone out, danger is readable in advance, the pl
 
 ## Order
 
-Current goal: P0 and P1 on the M1. P0 is a suggested start, going straight to Unreal is fine. When the M5 Pro arrives, P2 and P3 are the likely next steps, P4 after P2. If P2 fails, rethink the core idea before investing in other prototypes.
+Current goal: P0 and P1 on the M1, in Unreal 5.8. When the M5 Pro arrives, P2 and P3 are the likely next steps, P4 after P2. If P2 fails, rethink the core idea before investing in other prototypes.

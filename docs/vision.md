@@ -47,13 +47,15 @@ Starting guess, only three: talk, slip into the staff area unnoticed, leave. Thr
 
 ## First location (hypothesis)
 
-A roadside bar with a motel and a hidden casino in the basement. One yard, the bar, a staircase, a basement hall.
-Outside: cold night, streetlights, the sign, headlights. In the basement: warm red and gold light, smoke, mirrors.
+A city side street at night, an ordinary laundromat on it, and a hidden club in the basement. One street corner, the laundromat, a back door and stairs, a basement hall.
+Outside: wet asphalt, a shop window, one neon accent. In the laundromat: cold fluorescent light. In the basement: low ceiling, wood, worn armchairs, green felt under a local lamp, haze. It is comfortable, with a clear owner and regulars, and you know to watch your words.
 Starting situation: collect a briefcase from a debtor. The owner wants no scandal, the debtor is afraid to come out, the guard wants the player to leave.
 
 ## Later idea
 
 A detective line on the same location: the morning after an episode, the player investigates the place in one of 3-4 states that depend on the outcome. The facts the player created are now reconstructed from evidence.
+
+Casino games the player can win or lose money at. Several casinos under different groups, richer or cheaper, built as dressing variants of the same location (light, props, crowd, stakes). Not tested, not planned before P2.
 
 ## Out of scope for the first version
 
@@ -66,11 +68,16 @@ Character switching, a police campaign, an open city, a Chinatown district, deta
 3. Preparation is gameplay (reconnaissance), not management.
 4. Do not build a custom system where a ready one fits.
 5. An idea is accepted only after a playtest.
+6. Every brand on screen is invented, in one shared universe of recurring fake brands (signs, packaging, cigarettes). No real brands, which also avoids rights problems. The brands are designed when a scene needs them.
+
+## Engine
+
+Unreal Engine 5.8 (latest stable at the time of the decision, released 17 June 2026), pinned by the owner. Do not change the version without the owner's decision.
+Mac limits, from Epic's macOS requirements page (checked 1 December 2026): Lumen with software ray tracing needs M1 or newer. Nanite and Virtual Shadow Maps need M2 or newer and are in beta. Lumen hardware ray tracing and MegaLights need M2 or newer and are experimental. Minimum 16 GB, 32 GB recommended. The M1 development machine therefore works without Nanite and Virtual Shadow Maps. Xcode: minimum 26.0, recommended 26.1.1, 26.4 is not compatible. Windows rendering features are checked separately when a Windows machine is in use.
 
 ## Light and era
 
-The era is not chosen. The era is set by swappable packs: light setup, LUT, props, music. The architecture of the motel and basement stays neutral. Choose by one criterion: which look can you stare at for months.
-Note: Revolver, Heat and Ronin are visually closer to the 90s and 2000s. For the 70s, look for other references (The Godfather, The French Connection, Chinatown, Klute).
+Working assumption: around 1990. The era is set by swappable packs: light setup, LUT, props, music. The architecture of the street, laundromat and basement stays neutral. Revolver, Heat and Ronin are visually close to this period. For the 70s, look for other references (The Godfather, The French Connection, Chinatown, Klute).
 
 ## References
 
