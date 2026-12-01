@@ -47,8 +47,8 @@ Starting guess, only three: talk, slip into the staff area unnoticed, leave. Thr
 
 ## First location (hypothesis)
 
-A city side street at night, an ordinary laundromat on it, and a hidden club in the basement. One street corner, the laundromat, a back door and stairs, a basement hall.
-Outside: wet asphalt, a shop window, one neon accent. In the laundromat: cold fluorescent light. In the basement: low ceiling, wood, worn armchairs, green felt under a local lamp, haze. It is comfortable, with a clear owner and regulars, and you know to watch your words.
+A Chinatown side street at night, with an ordinary laundromat among the shops (noodle house, pawn shop, herbal shop, grocery). The street reads as a real place: bilingual signs, vertical blade signs, strings of paper lanterns across the road, parked cars. Chinese text on signs is written or checked by a native speaker, not invented. A hidden club lies under the row of buildings. One street corner, the laundromat, a back door and stairs, a basement hall.
+The player arrives by car and steps out at the curb. Outside: the rain has just stopped, wet asphalt, shop windows, one neon accent. In the laundromat: cold fluorescent light. In the basement: low ceiling, wood, worn armchairs, green felt under a local lamp, haze. It is comfortable, with a clear owner and regulars, and you know to watch your words.
 Starting situation: collect a briefcase from a debtor. The owner wants no scandal, the debtor is afraid to come out, the guard wants the player to leave.
 
 ## Later idea
@@ -59,7 +59,7 @@ Casino games the player can win or lose money at. Several casinos under differen
 
 ## Out of scope for the first version
 
-Character switching, a police campaign, an open city, a Chinatown district, detailed team planning on a tablet, soft-body damage, Mass Entity crowds, simulating the whole world, a custom renderer.
+Character switching, a police campaign, an open city, a Chinatown district beyond the first street, detailed team planning on a tablet, soft-body damage, Mass Entity crowds, simulating the whole world, a custom renderer.
 
 ## Principles
 
