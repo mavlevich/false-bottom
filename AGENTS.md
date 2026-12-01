@@ -1,6 +1,6 @@
 # False Bottom (working title)
 
-Cinematic crime game experiment, US noir atmosphere (era 70s/80s/90s not decided yet).
+Cinematic crime game experiment, US noir atmosphere (era: working assumption around 1990).
 Solo developer working with AI agents. Status: pre-production, collecting ideas and running small experiments.
 
 Current goal: a small lighting and scene experiment (`docs/prototypes.md`, P0 and P1). Gameplay ideas are hypotheses to test later, not a specification.
