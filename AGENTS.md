@@ -24,6 +24,7 @@ Current goal: a small lighting and scene experiment (`docs/prototypes.md`, P0 an
 - Ask before: adding a dependency, adding a file over 10 MB, changing the engine version, or restructuring the repo.
 - Rights: this repo is meant to be public. Before adding any third-party asset, code, music, font or AI-generated content, confirm its license allows use in a shipped game and redistribution in the repo. Only material with confirmed redistribution rights goes into git. Restricted material (for example Fab content) stays outside git, and its package name, version and acquisition steps are recorded in `docs/assets.md`. If unsure, do not add it and ask.
 - Large binaries go through Git LFS only (see `.gitattributes`). Do not commit unless asked.
+- Git workflow: work on a branch. Review happens on the local branch. Do not push or open a pull request until the review is done, its findings are fixed, and the reviewer has re-checked the fixes locally. A fix round does not end with a push: hand the local branch back for another review. Fix findings by amending or squashing into logical commits, not a trail of "fix review" commits. Keep the history short and meaningful.
 - Keep docs short. When a decision changes, update the existing doc instead of adding a new one. Do not duplicate content across files.
 
 ## Definition of done
