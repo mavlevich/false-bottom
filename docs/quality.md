@@ -47,7 +47,7 @@ During self-review watch for unneeded Tick, repeated object lookups, allocations
 
 ## Tooling
 
-Added together with the matching code, not earlier. Status: none of these checks are configured yet; there are no scripts, tool configs or CI.
+Added together with the matching code, not earlier. Status: only the repository checks in `tools/check-docs.sh` and their regression tests in `tools/tests/run.sh` are set up (CI runs both through `.github/workflows/docs-check.yml`). Everything else in the table is not configured yet.
 
 | Area | Checks |
 |---|---|
@@ -55,7 +55,7 @@ Added together with the matching code, not earlier. Status: none of these checks
 | Blueprints | compile affected Blueprints, errors and warnings |
 | Assets | Unreal Data Validation with project rules |
 | Python | ruff check, ruff format --check |
-| Docs | links, banned long dashes |
+| Docs and repo | `tools/check-docs.sh`: long dashes, Cyrillic, trailing spaces and tabs, final newline, Markdown links (needs python3), valid LFS pointers, files over 10 MB outside LFS, AI attribution in PR commit messages. `--staged` checks the exact index content, `--worktree` also covers untracked files, no flag runs both |
 
 The same checks run locally and in CI with pinned tool versions. CI is added together with the Unreal project and a remote repository. Windows and macOS are checked separately: a pass on one platform does not confirm the other.
 

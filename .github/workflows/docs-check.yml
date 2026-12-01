@@ -1,0 +1,39 @@
+name: docs-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to a commit (v7.0.1). No LFS: these checks never need game assets.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      # The pointer check relies on git-lfs itself. Fail early with a clear message if the runner lacks it.
+      - name: Require git-lfs
+        run: git lfs version
+
+      - name: Repository checks
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: bash tools/check-docs.sh
+
+      - name: Checker regression tests
+        run: bash tools/tests/run.sh
+
+      - name: Shellcheck
+        run: shellcheck tools/check-docs.sh tools/tests/run.sh tools/git-hooks/commit-msg
