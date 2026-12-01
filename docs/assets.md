@@ -13,6 +13,7 @@ Check rights before adding an asset, then record it here. Check the license on t
 ## Where things live
 
 - In git: own work, plus third-party material whose license confirms redistribution.
+- Look references (film stills, photos, mood boards) are for private study only. Keep them in `references/` at the repo root, which is ignored by git. Never commit them and never copy them into a game asset.
 - Outside git (local or an allowed private storage): material that may be used in the game but not redistributed, for example some marketplace content. List it in the second table below with a way to obtain and import it.
 
 ## Register (in git)

@@ -24,6 +24,9 @@
 # Local scratch
 scratch/
 
+# Look references (film stills, photos): copyrighted, never committed
+/references/
+
 # Python
 __pycache__/
 *.pyc
