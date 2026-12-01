@@ -1,0 +1,20 @@
+#!/bin/sh
+# Removes AI attribution lines from the commit message (owner decision, see AGENTS.md).
+# Only lines that name a known AI tool are removed, so human co-author trailers stay.
+# Install: cp tools/git-hooks/commit-msg .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+
+msg_file="$1"
+tmp_file="$(mktemp)"
+
+grep -viE '(co-authored-by:|generated (with|by) ).*(claude|anthropic|openai|chatgpt|codex|copilot|gemini|cursor|aider)' "$msg_file" > "$tmp_file"
+
+# Drop blank lines left at the end after removing trailers.
+awk '{ lines[NR] = $0 }
+     END {
+       n = NR
+       while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--
+       for (i = 1; i <= n; i++) print lines[i]
+     }' "$tmp_file" > "$msg_file"
+
+rm -f "$tmp_file"
+exit 0

@@ -1,0 +1,25 @@
+.DS_Store
+
+# Unreal Engine
+**/Binaries/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+# Build/ is not ignored: it holds platform resources (icons, privacy manifest) that must be committed.
+# Revisit the rules for generated files under Build/ once the Unreal project exists.
+**/.vs/
+**/.idea/
+*.sln
+*.xcworkspace
+*.xcodeproj
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+
+# Blender
+*.blend1
+*.blend2
+
+# Local scratch
+scratch/
