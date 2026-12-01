@@ -8,7 +8,7 @@ P0 and P1 are the current goal. P2-P4 are hypotheses for later and may change or
 
 One small route in one era (around 1990) in Unreal Engine 5.8: a wet street corner, a laundromat, a passage and stairs to a basement club. Three light regimes in one space: street (wet asphalt, a shop window, one neon accent), laundromat (cold fluorescent, then a dark door), basement (low ceiling, wood, green felt under a local lamp, haze, a comfortable and lived-in feel).
 Build order: greybox of the whole route first (distances, visibility of the entrance, the descent), then light, then dress one corner at a time. Props are ready models with a confirmed license (`assets.md`) or simple placeholders. Make an own mesh in Blender only when no ready one fits and it matters for the frame, for example the neon sign. Signs are fictional, no real brands. The M1 has no Nanite and no Virtual Shadow Maps (see `vision.md`, Engine), so keep meshes conventional.
-Deliverables: three stills from the same space, a walkthrough in the editor, and a first frame time reading on the M1, recorded as an editor baseline (not a performance conclusion: `quality.md` requires a packaged Development build for that).
+Deliverables: three stills from the same space, a walkthrough in the editor with a third person camera, and a first frame time reading on the M1, recorded as an editor baseline (not a performance conclusion: `quality.md` requires a packaged Development build for that).
 Success: you want to look at these frames for months, the step from the street into the basement feels like a descent, and the editor baseline is recorded.
 
 ## P1. Staged scene in Unreal (M1, small scene)
