@@ -10,8 +10,19 @@ Check rights before adding an asset, then record it here. Check the license on t
 - AI-generated content: record the tool and check its terms of use.
 - If rights are unclear, do not add the asset. Ask the owner.
 
-## Register
+## Where things live
+
+- In git: own work, plus third-party material whose license confirms redistribution.
+- Outside git (local or an allowed private storage): material that may be used in the game but not redistributed, for example some marketplace content. List it in the second table below with a way to obtain and import it.
+
+## Register (in git)
 
 | File or folder | Source (link) | License | Allowed in shipped game | Source redistribution allowed | Attribution required | Checked on |
 |---|---|---|---|---|---|---|
 | | | | | | | |
+
+## Restricted assets (not in git)
+
+| Package | Source (link) | Version | License | How to obtain and import |
+|---|---|---|---|---|
+| | | | | |

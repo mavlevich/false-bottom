@@ -58,3 +58,9 @@ Added together with the matching code, not earlier. Status: none of these checks
 | Docs | links, banned long dashes |
 
 The same checks run locally and in CI with pinned tool versions. CI is added together with the Unreal project and a remote repository. Windows and macOS are checked separately: a pass on one platform does not confirm the other.
+
+CI notes for a public repository (verify current GitHub terms):
+- Standard hosted runners are free for public repos, with limits on run time and concurrency. Larger runners are paid.
+- Git LFS storage and bandwidth are billed separately from Actions minutes, and CI downloads count. Lightweight checks must not fetch LFS or game assets.
+- Do not attach a personal machine as a self-hosted runner for a public repo: code from external pull requests could run on it. Run full builds locally first.
+- Whether Unreal builds fit a hosted runner depends on project size and resources. Test it when the project exists, do not assume either way.

@@ -22,7 +22,7 @@ Current goal: a small lighting and scene experiment (`docs/prototypes.md`, P0 an
 - Never invent performance numbers. Measure (CPU/GPU frame time, P95/P99, memory) and report what was measured, on which machine.
 - Performance is an architecture requirement. Primary targets: Windows x86-64 and macOS Apple Silicon. Development starts on MacBook Air M1 16 GB; heavy work moves to MacBook Pro M5 Pro 48 GB.
 - Ask before: adding a dependency, adding a file over 10 MB, changing the engine version, or restructuring the repo.
-- Rights: before adding any third-party asset, code, music, font or AI-generated content, confirm its license allows use in a shipped game and, if the repo may become public, redistribution of the source files. If unsure, do not add it and ask. Record source and license in `docs/assets.md` when it enters the repo.
+- Rights: this repo is meant to be public. Before adding any third-party asset, code, music, font or AI-generated content, confirm its license allows use in a shipped game and redistribution in the repo. Only material with confirmed redistribution rights goes into git. Restricted material (for example Fab content) stays outside git, and its package name, version and acquisition steps are recorded in `docs/assets.md`. If unsure, do not add it and ask.
 - Large binaries go through Git LFS only (see `.gitattributes`). Do not commit unless asked.
 - Keep docs short. When a decision changes, update the existing doc instead of adding a new one. Do not duplicate content across files.
 

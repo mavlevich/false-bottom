@@ -9,4 +9,5 @@ Only undecided things live here. Decided items move to `vision.md`.
 - **Driving:** whether a separate driving stage is needed, or a short approach drive is enough for the first version.
 - **Combat model numbers:** exact values (hits to take someone out, caliber and armor effects) are tuned in P4.
 - **Name:** False Bottom is a working title. Check for clashes with existing projects.
+- **License of own code:** not chosen. Public visibility and license are separate decisions: without a license, others have no right to reuse the code.
 - **Team size and schedule:** not estimated.
