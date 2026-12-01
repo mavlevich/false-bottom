@@ -23,3 +23,7 @@
 
 # Local scratch
 scratch/
+
+# Python
+__pycache__/
+*.pyc

@@ -28,7 +28,7 @@ Current goal: a small lighting and scene experiment (`docs/prototypes.md`, P0 an
 
 ## Definition of done
 
-Before finishing a task: reread your own changes in full, including new files. Run the applicable checks (formatting, static analysis, build, behavior). Look for dead code, duplication and obvious wasted cost. Fix what you find. Do not disable a check to get a green result; an exception needs a concrete reason. Confirm an optimization with comparable measurements. In the report, list the checks you ran and state plainly what was not verified. A self-review is not an independent review. Details: `docs/quality.md`.
+Before finishing a task: reread your own changes in full, including new files. Run the applicable checks (formatting, static analysis, build, behavior). Look for dead code, duplication and obvious wasted cost. Fix what you find. Do not disable a check to get a green result; an exception needs a concrete reason. Confirm an optimization with comparable measurements. In the report, list the checks you ran and state plainly what was not verified. A self-review is not an independent review. Stage your changes and run `tools/check-docs.sh` before every commit (it checks both the staged content and the working tree). Details: `docs/quality.md`.
 
 ## Style
 
