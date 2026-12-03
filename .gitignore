@@ -25,6 +25,11 @@
 /blockout/*.png
 /blockout/fbx/
 
+# Output of the scripts in unreal/scripts/ (see unreal/scripts/README.md)
+/unreal/scripts/*_result.txt
+/unreal/views/
+/unreal/measure/
+
 # Local scratch
 scratch/
 
