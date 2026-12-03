@@ -20,6 +20,10 @@
 # Blender
 *.blend1
 *.blend2
+# Output of the scripts in blockout/, rebuilt by running them (see blockout/README.md)
+/blockout/*.blend
+/blockout/*.png
+/blockout/fbx/
 
 # Local scratch
 scratch/
