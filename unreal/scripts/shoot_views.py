@@ -62,7 +62,7 @@ def look(eye, target):
 editor_sub = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 actor_sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 roofs = [a for a in actor_sub.get_all_level_actors()
-         if a.get_actor_label().endswith("Ceilings") or a.get_actor_label() == "SM_Greybox_Street_Walls"]
+         if "_Ceilings" in a.get_actor_label() or a.get_actor_label().startswith("SM_Greybox_Street_Walls")]
 views = [v for v in VIEWS if not ONLY or v[0] in ONLY]
 state = {"i": 0, "frame": -1, "t0": time.perf_counter(), "cmds": False, "hidden": False}
 

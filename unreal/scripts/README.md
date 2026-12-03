@@ -26,6 +26,8 @@ Each step starts from the result of the previous one. Run in this order on a pro
 | `setup_neon.py` | Emissive signs and lanterns with glow lights |
 | `setup_steam.py` | Steam over the two vents (a placeholder: a translucent engine cylinder, to be replaced by Niagara) |
 
+`import_greybox.py` replaces meshes by name and does not delete meshes the export no longer produces. When the export grouping changes, delete the old `SM_Greybox_*` assets before running it.
+
 Look values (fog density, puddle size, steam opacity and so on) are environment variables with defaults in each script; they are starting points, tuned from screenshots.
 
 ## Screenshots and measuring

@@ -1,7 +1,7 @@
-"""Step 5 of the build ladder: neon and lanterns. Re-imports the street walls (without lanterns and lit signs),
-imports lanterns and four sign groups as their own meshes, gives them emissive materials (signs flicker with rare
-dips, lanterns breathe slowly) and adds a shadowless colored glow light in front of every lit sign and along each
-lantern string so the wet street has something to reflect. Re-runnable.
+"""Step 5 of the build ladder: neon and lanterns. Gives the lantern and sign meshes (imported by
+import_greybox.py) emissive materials (signs flicker with rare dips, lanterns breathe slowly) and adds a shadowless
+colored glow light in front of every lit sign and along each lantern string so the wet street has something to
+reflect. Re-runnable.
 Run: UnrealEditor-Cmd FalseBottom.uproject -unattended -nullrhi -ExecutePythonScript=<this file>
 """
 import json
@@ -93,33 +93,6 @@ def emissive_material(name, color, strength, flicker):
     return mat
 
 
-def import_street_meshes():
-    files = ["SM_Greybox_Street_Walls.fbx", "SM_Greybox_Street_Lanterns.fbx"] + [
-        "SM_Greybox_Street_%s.fbx" % g for g in GROUPS if g.startswith("Signs")]
-    tasks = []
-    for f in files:
-        task = unreal.AssetImportTask()
-        task.set_editor_property("filename", os.path.join(FBX_DIR, f))
-        task.set_editor_property("destination_path", MESH_DIR)
-        task.set_editor_property("automated", True)
-        task.set_editor_property("replace_existing", True)
-        task.set_editor_property("save", True)
-        options = unreal.FbxImportUI()
-        options.set_editor_property("import_mesh", True)
-        options.set_editor_property("import_materials", False)
-        options.set_editor_property("import_textures", False)
-        options.set_editor_property("import_as_skeletal", False)
-        data = options.static_mesh_import_data
-        data.set_editor_property("combine_meshes", True)
-        data.set_editor_property("generate_lightmap_u_vs", False)
-        data.set_editor_property("auto_generate_collision", False)
-        data.set_editor_property("build_nanite", False)
-        task.set_editor_property("options", options)
-        tasks.append(task)
-    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
-    return files
-
-
 def uu(x, y, z):
     return unreal.Vector(x * 100.0, -y * 100.0, z * 100.0)
 
@@ -141,34 +114,27 @@ def main():
     level_sub = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     actor_sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     level_sub.load_level("/Game/FalseBottom/Maps/L_ChinatownSlice")
-    import_street_meshes()
-    walls_mat = unreal.EditorAssetLibrary.load_asset("/Game/FalseBottom/Environments/M_Walls")
-
-    existing = {a.get_actor_label(): a for a in actor_sub.get_all_level_actors()}
-    for a in existing.values():
-        if a.get_actor_label().startswith("L_neon_") or a.get_actor_label().startswith("L_lantern_"):
+    for a in actor_sub.get_all_level_actors():
+        if a.get_actor_label().startswith(("L_neon_", "L_lantern_")):
             actor_sub.destroy_actor(a)
-
-    walls = unreal.EditorAssetLibrary.load_asset(MESH_DIR + "/SM_Greybox_Street_Walls")
-    for slot in range(len(walls.static_materials)):
-        walls.set_material(slot, walls_mat)
-    walls.get_editor_property("body_setup").set_editor_property(
-        "collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
-    unreal.EditorAssetLibrary.save_loaded_asset(walls)
 
     for group, (color, strength, light_col, cd) in GROUPS.items():
         mat = emissive_material("M_Neon_" + group, color, strength, flicker=group.startswith("Signs"))
-        mesh = unreal.EditorAssetLibrary.load_asset("%s/SM_Greybox_Street_%s" % (MESH_DIR, group))
-        for slot in range(len(mesh.static_materials)):
-            mesh.set_material(slot, mat)
-        body = mesh.get_editor_property("body_setup")
-        if body is not None:
-            body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
-        unreal.EditorAssetLibrary.save_loaded_asset(mesh)
-        label = mesh.get_name()
-        if label not in existing:
-            actor_sub.spawn_actor_from_object(mesh, unreal.Vector(0, 0, 0)).set_actor_label(label)
-        say("group %s ready" % group)
+        # One mesh per 10 m cell, named SM_Greybox_Street_<group>_X<i>_Y<j>
+        prefix = "SM_Greybox_Street_%s_X" % group
+        paths = [p for p in unreal.EditorAssetLibrary.list_assets(MESH_DIR, recursive=False, include_folder=False)
+                 if p.rsplit("/", 1)[1].startswith(prefix)]
+        if not paths:
+            raise RuntimeError("no meshes named %s*, run import_greybox.py first" % prefix)
+        for path in paths:
+            mesh = unreal.EditorAssetLibrary.load_asset(path)
+            for slot in range(len(mesh.static_materials)):
+                mesh.set_material(slot, mat)
+            body = mesh.get_editor_property("body_setup")
+            if body is not None:
+                body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+            unreal.EditorAssetLibrary.save_loaded_asset(mesh)
+        say("group %s ready, %d meshes" % (group, len(paths)))
 
     centers = json.load(open(os.path.join(FBX_DIR, "sign_centers.json")))
     for name, info in centers.items():
