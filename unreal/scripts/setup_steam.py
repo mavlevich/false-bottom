@@ -1,5 +1,5 @@
-"""Step 6 of the build ladder, part 1: steam at the two street vents. Re-imports the props mesh without the grey
-placeholder cylinders, then puts an engine cylinder with a translucent material over each vent. The material is
+"""Step 6 of the build ladder, part 1: steam at the two street vents. Puts an engine cylinder with a translucent
+material over each vent (the export leaves out the grey placeholder cylinders of the props). The material is
 custom because the engine Local Fog Volume did not render in this project (volumes reached the tile debug view, but
 no fog appeared at any extinction, radius or start distance). Noise scrolls upward, opacity fades with height and at
 the silhouette. No collision, no shadow. Re-runnable.
@@ -12,7 +12,6 @@ import traceback
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FBX = os.path.abspath(os.path.join(HERE, "..", "..", "blockout", "fbx", "SM_Greybox_Props.fbx"))
 log = open(os.path.join(HERE, "setup_steam_result.txt"), "w")
 
 VENTS = [("steam_a", 6.5, 0.3), ("steam_b", -13.0, -0.5)]
@@ -140,39 +139,10 @@ def steam_material():
     return mat
 
 
-def reimport_props():
-    task = unreal.AssetImportTask()
-    task.set_editor_property("filename", FBX)
-    task.set_editor_property("destination_path", "/Game/FalseBottom/Environments/Meshes")
-    task.set_editor_property("automated", True)
-    task.set_editor_property("replace_existing", True)
-    task.set_editor_property("save", True)
-    options = unreal.FbxImportUI()
-    options.set_editor_property("import_mesh", True)
-    options.set_editor_property("import_materials", False)
-    options.set_editor_property("import_textures", False)
-    options.set_editor_property("import_as_skeletal", False)
-    data = options.static_mesh_import_data
-    data.set_editor_property("combine_meshes", True)
-    data.set_editor_property("generate_lightmap_u_vs", False)
-    data.set_editor_property("auto_generate_collision", False)
-    data.set_editor_property("build_nanite", False)
-    task.set_editor_property("options", options)
-    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    mesh = unreal.EditorAssetLibrary.load_asset("/Game/FalseBottom/Environments/Meshes/SM_Greybox_Props")
-    mat = unreal.EditorAssetLibrary.load_asset("/Game/FalseBottom/Environments/M_Props")
-    for slot in range(len(mesh.static_materials)):
-        mesh.set_material(slot, mat)
-    mesh.get_editor_property("body_setup").set_editor_property(
-        "collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
-    unreal.EditorAssetLibrary.save_loaded_asset(mesh)
-
-
 def main():
     level_sub = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     actor_sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     level_sub.load_level("/Game/FalseBottom/Maps/L_ChinatownSlice")
-    reimport_props()
     mat = steam_material()
     cylinder = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cylinder")
     for a in actor_sub.get_all_level_actors():

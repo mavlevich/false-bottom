@@ -76,9 +76,10 @@ def assign_materials():
         mesh = unreal.EditorAssetLibrary.load_asset(path)
         if not isinstance(mesh, unreal.StaticMesh):
             continue
-        role = mesh.get_name().split("_")[-1]
+        # SM_Greybox_<Zone>_<Role>[_X<cell>_Y<cell>]; props have no role part, the zone is Props
+        role = next((part for part in mesh.get_name().split("_")[2:] if part in mats), None)
         # Meshes with their own material from a later step (wet street floor, neon signs, lanterns) are left alone
-        if role not in mats or mesh.get_name() == "SM_Greybox_Street_Floors":
+        if role is None or mesh.get_name().startswith("SM_Greybox_Street_Floors"):
             continue
         for slot in range(len(mesh.static_materials)):
             mesh.set_material(slot, mats[role])

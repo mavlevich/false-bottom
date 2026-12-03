@@ -10,6 +10,7 @@ import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 log = open(os.path.join(HERE, "setup_wet_street_result.txt"), "w")
+MESH_DIR = "/Game/FalseBottom/Environments/Meshes"
 
 PUDDLE_SIZE_M = float(os.environ.get("PUDDLE_SIZE_M", "3.0"))        # noise feature size
 PUDDLE_THRESHOLD = float(os.environ.get("PUDDLE_THRESHOLD", "0.58"))  # higher = fewer puddles
@@ -203,11 +204,16 @@ def main():
             actor_sub.destroy_actor(a)
 
     mat = wet_material()
-    mesh = unreal.EditorAssetLibrary.load_asset("/Game/FalseBottom/Environments/Meshes/SM_Greybox_Street_Floors")
-    for slot in range(len(mesh.static_materials)):
-        mesh.set_material(slot, mat)
-    unreal.EditorAssetLibrary.save_loaded_asset(mesh)
-    say("assigned to %s" % mesh.get_name())
+    floors = [p for p in unreal.EditorAssetLibrary.list_assets(MESH_DIR)
+              if p.rsplit("/", 1)[1].startswith("SM_Greybox_Street_Floors")]
+    for path in floors:
+        mesh = unreal.EditorAssetLibrary.load_asset(path)
+        for slot in range(len(mesh.static_materials)):
+            mesh.set_material(slot, mat)
+        unreal.EditorAssetLibrary.save_loaded_asset(mesh)
+        say("assigned to %s" % mesh.get_name())
+    if not floors:
+        raise RuntimeError("no street floor meshes under " + MESH_DIR)
 
     for name, x, y, z, col, cd, radius in STREET_LIGHTS:
         actor = actor_sub.spawn_actor_from_class(unreal.PointLight, uu(x, y, z))
