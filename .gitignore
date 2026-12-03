@@ -5,6 +5,9 @@
 **/Intermediate/
 **/Saved/
 **/DerivedDataCache/
+# Per-user content folders (Developers/<name>) and content browser collections
+**/Content/Developers/
+**/Content/Collections/
 # Build/ is not ignored: it holds platform resources (icons, privacy manifest) that must be committed.
 # Revisit the rules for generated files under Build/ once the Unreal project exists.
 **/.vs/

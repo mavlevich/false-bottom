@@ -13,7 +13,7 @@ Pre-production. Collecting ideas; the first goal is a small linear scene to test
 
 ## Unreal project
 
-`unreal/FalseBottom/FalseBottom.uproject`, Unreal Engine 5.8 (measured on 5.8.4, see `docs/quality.md`). The project has no C++ yet. Content is not in the repository yet and arrives in a separate change through Git LFS.
+`unreal/FalseBottom/FalseBottom.uproject`, Unreal Engine 5.8 (measured on 5.8.4, see `docs/quality.md`). The project has no C++ yet. Content (about 135 MB) is in the repository through Git LFS: run `git lfs install` before cloning, or `git lfs pull` afterwards. The Epic template content in it is recorded in `docs/assets.md`.
 
 Conventions (Epic's naming page for 5.8 calls its scheme a recommendation, so these are ours):
 - Own content lives under `Content/FalseBottom/`. Create subfolders (`Maps`, `Environments`, `Characters`, `Sequences`) when something goes into them.
