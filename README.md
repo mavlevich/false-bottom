@@ -8,6 +8,7 @@ Pre-production. Collecting ideas; the first goal is a small linear scene to test
 - Not decided yet: [docs/open-questions.md](docs/open-questions.md)
 - Planned experiments: [docs/prototypes.md](docs/prototypes.md)
 - Quality, measuring and optimization rules: [docs/quality.md](docs/quality.md)
+- Blender scripts for the greybox: [blockout/README.md](blockout/README.md)
 - Rules for AI agents: [AGENTS.md](AGENTS.md) (`CLAUDE.md` and `GEMINI.md` point to it)
 
 ## License
