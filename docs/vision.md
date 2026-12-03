@@ -75,6 +75,8 @@ Character switching, a police campaign, an open city, a Chinatown district beyon
 Unreal Engine 5.8 (latest stable at the time of the decision, released 17 June 2026), pinned by the owner. Do not change the version without the owner's decision.
 Mac limits, from Epic's macOS requirements page (checked 1 December 2026): Lumen with software ray tracing needs M1 or newer. Nanite and Virtual Shadow Maps need M2 or newer and are in beta. Lumen hardware ray tracing and MegaLights need M2 or newer and are experimental. Minimum 16 GB, 32 GB recommended. The M1 development machine therefore works without Nanite and Virtual Shadow Maps. Xcode: minimum 26.0, recommended 26.1.1, 26.4 is not compatible. Windows rendering features are checked separately when a Windows machine is in use.
 
+Rendering target (owner decision, 3 December 2026): the picture is cinematic, so Lumen, TSR and dynamic lights stay as the target quality. The M1 is a lower bound and a place to test ideas, not the quality bar; the budget is set on the M5 Pro and a Windows machine. The M1 editor baseline (`quality.md`) shows Lumen and TSR cost most of the frame there, so on the M1 use the cheaper settings only to keep iterating, and judge each new effect by its relative cost.
+
 ## Camera
 
 Third person, the owner's working assumption (not yet played). A shoulder camera needs room, so play spaces keep a clear height of about 2.8 m or more and corridors about 1.6 m or more, with camera collision tuned in P0. Tighter places (stairs, the secret tunnel) are short and may use a closer camera. A first person view is not planned. These numbers are estimates, to be checked in the P0 walkthrough.
