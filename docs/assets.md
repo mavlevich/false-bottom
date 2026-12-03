@@ -9,7 +9,7 @@ Check rights before adding an asset, then record it here. Check the license on t
 - Copied or adapted code must have a license compatible with the project.
 - AI-generated content: record the tool and check its terms of use.
 - MakeHuman and MPFB: core assets and the output are CC0 (`LICENSE.md`, section D, in the MPFB repository). Third party clothes, hair and textures added by the user keep their own license.
-- Epic content: the Unreal Engine EULA version read on 1 December 2026 (an Epic PDF dated May 2023, not confirmed as current for 5.8) allows distributing Examples, defined as the Samples and Templates folders, including modified. Starter Content is defined as excluding Examples. After installing, record the install path of each Epic file used (mannequin, animations) before deciding whether it may go into git. Marketplace and Fab content is separate and stays outside git.
+- Epic content: the Unreal Engine EULA web page (read on 3 December 2026, the page shows no date; an earlier read of an Epic PDF dated May 2023 agreed) lets us distribute Examples, defined as the Samples and Templates folders of the install, in source or object code to any third party, including modified (Section 5(b)). Starter Content (everything else installed, excluding Examples) has no such permission, so it stays out of git. The Epic Content License Agreement (Fab, Marketplace, Megascans) forbids source redistribution to third parties (Section 4), so that content stays outside git too.
 - If rights are unclear, do not add the asset. Ask the owner.
 
 ## Where things live
@@ -22,7 +22,8 @@ Check rights before adding an asset, then record it here. Check the license on t
 
 | File or folder | Source (link) | License | Allowed in shipped game | Source redistribution allowed | Attribution required | Checked on |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| `unreal/FalseBottom/Content/ThirdPerson`, `Input`, `LevelPrototyping`, `Characters/Mannequins`, `__ExternalActors__/ThirdPerson`, `__ExternalObjects__/ThirdPerson` | Unreal Engine 5.8 install, `Templates/TP_ThirdPersonBP/Content` and `Templates/TemplateResources/High/{Input,Characters,LevelPrototyping}`; every file compared byte for byte | Unreal Engine EULA, Section 5(b), Examples (unrealengine.com/eula/unreal) | Yes, as part of a product under the EULA (royalty terms apply) | Yes (Examples) | Not stated in the EULA text read | 2026-12-03 |
+| `unreal/FalseBottom/Content/FalseBottom/Characters/MPFB` | MPFB Blender extension through `blockout/make_character_mpfb.py` | CC0 (MPFB `LICENSE.md`, section D) | Yes | Yes | No | 2026-12-01 |
 
 ## Restricted assets (not in git)
 
