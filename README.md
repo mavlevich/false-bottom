@@ -11,6 +11,16 @@ Pre-production. Collecting ideas; the first goal is a small linear scene to test
 - Blender scripts for the greybox: [blockout/README.md](blockout/README.md)
 - Rules for AI agents: [AGENTS.md](AGENTS.md) (`CLAUDE.md` and `GEMINI.md` point to it)
 
+## Unreal project
+
+`unreal/FalseBottom/FalseBottom.uproject`, Unreal Engine 5.8 (measured on 5.8.4, see `docs/quality.md`). The project has no C++ yet. Content is not in the repository yet and arrives in a separate change through Git LFS.
+
+Conventions (Epic's naming page for 5.8 calls its scheme a recommendation, so these are ours):
+- Own content lives under `Content/FalseBottom/`. Create subfolders (`Maps`, `Environments`, `Characters`, `Sequences`) when something goes into them.
+- Names follow `Prefix_AssetName_Descriptor_Variant`. Prefixes from Epic's table: `SM_` static mesh, `SK_` skeletal mesh, `M_` material, `MI_` material instance, `T_` texture, `BP_` blueprint, `ABP_` animation blueprint, `LS_` level sequence. Our own: `L_` for maps (Epic lists none). A number is for a real variant (`SM_Washer_02`), never `final` or `v2`: history is in git.
+- Third party assets keep their original names.
+- Move and rename assets in the editor, not in Finder, so references stay intact. Fix up redirectors afterwards.
+
 ## License
 
 The code in `tools/` and `.github/workflows/` is MIT. Everything else of our own is not licensed for reuse. Details and scope: [LICENSE.md](LICENSE.md).
